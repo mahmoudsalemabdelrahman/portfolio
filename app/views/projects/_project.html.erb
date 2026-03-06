@@ -1,0 +1,38 @@
+<div id="<%= dom_id project %>">
+  <p class="my-5">
+    <strong class="block font-medium mb-1"><%= t('projects.title_label') %>:</strong>
+    <%= project.title %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1"><%= t('projects.description_label') %>:</strong>
+    <%= project.description %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1"><%= t('projects.category_label') %>:</strong>
+    <%= project.category.presence || t('projects.not_provided') %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1"><%= t('projects.image_label') %>:</strong>
+    <% if project.image.attached? && project.image.representable? %>
+      <%= image_tag url_for(project.image), class: "max-w-xs rounded-lg shadow-sm" %>
+    <% elsif project.image_url.present? %>
+      <div class="truncate text-sm text-slate-500 mb-2 font-mono bg-slate-50 p-2 rounded"><%= project.image_url %></div>
+      <img src="<%= project.image_url %>" class="max-w-xs rounded-lg shadow-sm border border-slate-200">
+    <% else %>
+      <span class="text-slate-400 italic bg-slate-50 px-3 py-1 rounded-full text-sm"><%= t('projects.no_image') %></span>
+    <% end %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1"><%= t('projects.link_label') %>:</strong>
+    <%= project.link %>
+  </p>
+  
+  <p class="my-5">
+    <strong class="block font-medium mb-1"><%= t('projects.github_label') %>:</strong>
+    <%= project.github_url.presence || t('projects.not_provided') %>
+  </p>
+</div>

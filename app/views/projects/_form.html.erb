@@ -1,0 +1,58 @@
+<%= form_with(model: project, url: project.persisted? ? project_path(project) : projects_path, class: "contents") do |form| %>
+  <% if project.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3 text-right">
+      <h2 class="text-lg"><%= project.errors.count %> <%= t('projects.errors.prohibited') %>:</h2>
+      <ul class="list-disc mr-6">
+        <% project.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :title, t('projects.title_label') %>
+    <%= form.text_field :title, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :description, t('projects.description_label') %>
+    <%= form.text_area :description, rows: 4, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5 border p-4 rounded-md bg-gray-50 text-slate-900">
+    <div class="mb-4">
+      <%= form.label :image, t('projects.labels.upload_image') %>
+      <%= form.file_field :image, class: "block mt-2" %>
+    </div>
+    <div>
+      <%= form.label :image_url, t('projects.labels.image_url_fallback') %>
+      <%= form.text_field :image_url, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+    </div>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :link, t('projects.link_label') %>
+    <%= form.text_field :link, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :github_url, t('projects.labels.github_source') %>
+    <%= form.text_field :github_url, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :category, t('projects.category_label') %>
+    <%= form.select :category, 
+        [[t('projects.categories.frontend'), "Frontend"], 
+         [t('projects.categories.backend'), "Backend"], 
+         [t('projects.categories.database'), "Database"]], 
+        { include_blank: t('projects.labels.select_category') }, 
+        class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit t('projects.labels.save'), class: "rounded-md px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+    <%= link_to t('projects.labels.cancel'), projects_path, class: "mx-4 text-slate-600 hover:underline" %>
+  </div>
+<% end %>
